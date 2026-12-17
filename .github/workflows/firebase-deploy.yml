@@ -18,14 +18,10 @@ jobs:
           node-version: '20'
 
       - name: Install dependencies
-        run: |
-          cd tbpar
-          npm ci
+        run: npm ci
 
       - name: Build frontend
-        run: |
-          cd tbpar
-          npm run build
+        run: npm run build
 
       - name: Deploy to Firebase Hosting
         uses: w9jdt/actions-firebase-deploy@v2
