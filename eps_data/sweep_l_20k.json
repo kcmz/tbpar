@@ -1,0 +1,344 @@
+﻿[
+    {
+        "name":  "WYVERN",
+        "health":  "Health: 2,070,000",
+        "img":  "images/merc9_wyvern.png",
+        "count":  "1"
+    },
+    {
+        "name":  "WARDEN",
+        "health":  "Health: 2,820,000",
+        "img":  "images/merc9_warden.png",
+        "count":  "2"
+    },
+    {
+        "name":  "ETERNAL CANNONEER",
+        "health":  "Health: 2,640,000",
+        "img":  "images/merc9_eternal_cannoneer.png",
+        "count":  "2"
+    },
+    {
+        "name":  "DEMONIC SALAMANDER",
+        "health":  "Health: 2,460,000",
+        "img":  "images/merc9_demonic_salamander.png",
+        "count":  "2"
+    },
+    {
+        "name":  "WARREAGAL",
+        "health":  "Health: 3,300,000",
+        "img":  "images/merc9_warreagal.png",
+        "count":  "5"
+    },
+    {
+        "name":  "JAGO",
+        "health":  "Health: 3,300,000",
+        "img":  "images/merc9_jago.png",
+        "count":  "5"
+    },
+    {
+        "name":  "EPIC MONSTER HUNTER",
+        "health":  "Health: 3,311,078",
+        "img":  "images/merc9_epic_monster_hunter.png",
+        "count":  "149"
+    },
+    {
+        "name":  "QUICKSAND",
+        "health":  "Health: 3,300,000",
+        "img":  "images/merc9_quicksand.png",
+        "count":  "50"
+    },
+    {
+        "name":  "GALLOPER",
+        "health":  "Health: 3,300,000",
+        "img":  "images/merc9_galloper.png",
+        "count":  "50"
+    },
+    {
+        "name":  "HIGHLANDER",
+        "health":  "Health: 3,300,000",
+        "img":  "images/merc9_highlander.png",
+        "count":  "100"
+    },
+    {
+        "name":  "SLAVIC WARRIOR",
+        "health":  "Health: 3,300,000",
+        "img":  "images/merc9_slavic_warrior.png",
+        "count":  "100"
+    },
+    {
+        "name":  "POUNDER",
+        "health":  "Health: 3,300,000",
+        "img":  "images/merc9_pounder.png",
+        "count":  "100"
+    },
+    {
+        "name":  "SCARFACE",
+        "health":  "Health: 3,300,000",
+        "img":  "images/merc9_scarface.png",
+        "count":  "100"
+    },
+    {
+        "name":  "M8 KRAKEN I",
+        "health":  "Health: 2,010,000",
+        "img":  "images/m8_kraken.png",
+        "count":  "1"
+    },
+    {
+        "name":  "M8 FIRE PHOENIX I",
+        "health":  "Health: 1,980,000",
+        "img":  "images/m8_fire_phoenix.png",
+        "count":  "1"
+    },
+    {
+        "name":  "M8 DEVASTATOR I",
+        "health":  "Health: 1,950,000",
+        "img":  "images/m8_devastator.png",
+        "count":  "1"
+    },
+    {
+        "name":  "M8 TRICKSTER I",
+        "health":  "Health: 1,920,000",
+        "img":  "images/m8_trickster.png",
+        "count":  "1"
+    },
+    {
+        "name":  "M7 WIND LORD",
+        "health":  "Health: 1,860,000",
+        "img":  "images/m7_wind_lord.png",
+        "count":  "2"
+    },
+    {
+        "name":  "M7 BLACK DRAGON",
+        "health":  "Health: 1,800,000",
+        "img":  "images/m7_black_dragon.png",
+        "count":  "2"
+    },
+    {
+        "name":  "M7 DESTRUCTIVE COLOSSUS",
+        "health":  "Health: 1,740,000",
+        "img":  "images/m7_destructive_colossus.png",
+        "count":  "2"
+    },
+    {
+        "name":  "M7 ANCIENT TERROR",
+        "health":  "Health: 1,680,000",
+        "img":  "images/m7_ancient_terror.png",
+        "count":  "2"
+    },
+    {
+        "name":  "M6 RUBY GOLEM",
+        "health":  "Health: 2,340,000",
+        "img":  "images/m6_ruby_golem.png",
+        "count":  "6"
+    },
+    {
+        "name":  "M6 JUNGLE DESTROYER",
+        "health":  "Health: 2,340,000",
+        "img":  "images/m6_jungle_destroyer.png",
+        "count":  "6"
+    },
+    {
+        "name":  "M6 CRYSTAL DRAGON",
+        "health":  "Health: 2,160,000",
+        "img":  "images/m6_crystal_dragon.png",
+        "count":  "6"
+    },
+    {
+        "name":  "M6 TROLL RIDER",
+        "health":  "Health: 2,310,000",
+        "img":  "images/m6_troll_rider.png",
+        "count":  "7"
+    },
+    {
+        "name":  "G9 CORAX",
+        "health":  "Health: 3,306,000",
+        "img":  "images/g9_flying.png",
+        "count":  "10"
+    },
+    {
+        "name":  "G9 SMITER",
+        "health":  "Health: 3,008,460",
+        "img":  "images/g9_mounted.png",
+        "count":  "91"
+    },
+    {
+        "name":  "G9 PURIFIER",
+        "health":  "Health: 2,793,570",
+        "img":  "images/g9_ranged.png",
+        "count":  "169"
+    },
+    {
+        "name":  "G9 PUNISHER",
+        "health":  "Health: 2,578,680",
+        "img":  "images/g9_melee.png",
+        "count":  "156"
+    },
+    {
+        "name":  "G8 CORAX",
+        "health":  "Health: 2,570,400",
+        "img":  "images/g8_flying.png",
+        "count":  "14"
+    },
+    {
+        "name":  "G8 SMITER",
+        "health":  "Health: 2,405,160",
+        "img":  "images/g8_mounted.png",
+        "count":  "131"
+    },
+    {
+        "name":  "G8 PURIFIER",
+        "health":  "Health: 2,395,980",
+        "img":  "images/g8_ranged.png",
+        "count":  "261"
+    },
+    {
+        "name":  "G8 PUNISHER",
+        "health":  "Health: 2,395,980",
+        "img":  "images/g8_melee.png",
+        "count":  "261"
+    },
+    {
+        "name":  "G7 BATTLE GRIFFIN",
+        "health":  "Health: 2,448,000",
+        "img":  "images/g7_flying.png",
+        "count":  "24"
+    },
+    {
+        "name":  "G7 MOUNTED KNIGHT",
+        "health":  "Health: 2,397,000",
+        "img":  "images/g7_mounted.png",
+        "count":  "235"
+    },
+    {
+        "name":  "G7 HEAVY ARBALASTER",
+        "health":  "Health: 2,397,000",
+        "img":  "images/g7_ranged.png",
+        "count":  "470"
+    },
+    {
+        "name":  "G7 HEAVY HALBERDIER",
+        "health":  "Health: 2,397,000",
+        "img":  "images/g7_melee.png",
+        "count":  "470"
+    },
+    {
+        "name":  "G6 BATTLE GRIFFIN",
+        "health":  "Health: 2,394,000",
+        "img":  "images/g6_flying.png",
+        "count":  "42"
+    },
+    {
+        "name":  "G6 MOUNTED KNIGHT",
+        "health":  "Health: 2,394,000",
+        "img":  "images/g6_mounted.png",
+        "count":  "420"
+    },
+    {
+        "name":  "G6 HEAVY ARBALASTER",
+        "health":  "Health: 2,394,180",
+        "img":  "images/g6_ranged.png",
+        "count":  "849"
+    },
+    {
+        "name":  "G6 HEAVY HALBERDIER",
+        "health":  "Health: 2,394,180",
+        "img":  "images/g6_melee.png",
+        "count":  "849"
+    },
+    {
+        "name":  "S9 ROYAL LION",
+        "health":  "Health: 3,306,000",
+        "img":  "images/s9_royal_lion.png",
+        "count":  "10"
+    },
+    {
+        "name":  "S9 WHITEMANE",
+        "health":  "Health: 3,306,000",
+        "img":  "images/s9_whitemane.png",
+        "count":  "100"
+    },
+    {
+        "name":  "S9 DUELIST",
+        "health":  "Health: 3,322,530",
+        "img":  "images/s9_duelist.png",
+        "count":  "201"
+    },
+    {
+        "name":  "S9 LEGITIMIST",
+        "health":  "Health: 3,322,530",
+        "img":  "images/s9_legitimist.png",
+        "count":  "201"
+    },
+    {
+        "name":  "S8 ROYAL LION",
+        "health":  "Health: 3,304,800",
+        "img":  "images/s8_royal_lion.png",
+        "count":  "18"
+    },
+    {
+        "name":  "S8 WHITEMANE",
+        "health":  "Health: 3,323,160",
+        "img":  "images/s8_whitemane.png",
+        "count":  "181"
+    },
+    {
+        "name":  "S8 DUELIST",
+        "health":  "Health: 3,323,160",
+        "img":  "images/s8_duelist.png",
+        "count":  "362"
+    },
+    {
+        "name":  "S8 LEGITIMIST",
+        "health":  "Health: 3,323,160",
+        "img":  "images/s8_legitimist.png",
+        "count":  "362"
+    },
+    {
+        "name":  "S7 LION RIDER",
+        "health":  "Health: 3,325,200",
+        "img":  "images/s7_lion_rider.png",
+        "count":  "326"
+    },
+    {
+        "name":  "S7 HEAVY KNIGHT",
+        "health":  "Health: 3,325,200",
+        "img":  "images/s7_heavy_knight.png",
+        "count":  "652"
+    },
+    {
+        "name":  "S7 DEADSHOT",
+        "health":  "Health: 3,325,200",
+        "img":  "images/s7_deadshot.png",
+        "count":  "652"
+    },
+    {
+        "name":  "S7 VULTURE",
+        "health":  "Health: 3,325,200",
+        "img":  "images/s7_vulture.png",
+        "count":  "652"
+    },
+    {
+        "name":  "S6 LION RIDER",
+        "health":  "Health: 3,323,100",
+        "img":  "images/s6_lion_rider.png",
+        "count":  "583"
+    },
+    {
+        "name":  "S6 HEAVY KNIGHT",
+        "health":  "Health: 3,327,600",
+        "img":  "images/s6_heavy_knight.png",
+        "count":  "1180"
+    },
+    {
+        "name":  "S6 DEADSHOT",
+        "health":  "Health: 3,327,600",
+        "img":  "images/s6_deadshot.png",
+        "count":  "1180"
+    },
+    {
+        "name":  "S6 VULTURE",
+        "health":  "Health: 3,327,600",
+        "img":  "images/s6_vulture.png",
+        "count":  "1180"
+    }
+]

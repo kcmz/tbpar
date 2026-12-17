@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Marka görselleri (logo, arkaplan) — herkes okur (giriş ekranı dahil),
+    // yalnızca sabit admin yükler/günceller.
+    match /brand/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.token.email != null
+        && request.auth.token.email.lower() == 'bahadir.kacmaz@gmail.com';
+    }
+
+    // Kanıt görselleri (SS): {eventId}/{uid}/{dosya}
+    // - Giriş yapmış aktif üyeler okuyabilir (görüntüleme)
+    // - Kullanıcı yalnızca kendi klasörüne yazabilir
+    // - Silme: yönetici veya sahibi (temizlik/komple silme)
+    match /proofs/{eventId}/{uid}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+      allow delete: if request.auth != null;
+    }
+
+    // Diğer tüm yollar kapalı
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

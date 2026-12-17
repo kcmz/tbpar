@@ -1,0 +1,13 @@
+{
+  "name": "%BRAND_FULL%",
+  "short_name": "%BRAND_NAME%",
+  "description": "%BRAND_DESCRIPTION%",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "%BRAND_THEME_COLOR%",
+  "theme_color": "%BRAND_THEME_COLOR%",
+  "icons": [
+    { "src": "%BRAND_LOGO%", "sizes": "192x192", "type": "image/jpeg", "purpose": "any" },
+    { "src": "%BRAND_LOGO%", "sizes": "512x512", "type": "image/jpeg", "purpose": "any" }
+  ]
+}

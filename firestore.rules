@@ -1,0 +1,195 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isUserDoc(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    // Sabit site yöneticisi
+    function isAdmin() {
+      return request.auth != null &&
+        request.auth.token.email != null &&
+        request.auth.token.email.lower() == 'bahadir.kacmaz@gmail.com';
+    }
+
+    function role() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function status() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data.status;
+    }
+
+    function isActive() {
+      return request.auth != null && status() == 'active';
+    }
+
+    function isManager() {
+      return (isActive() && role() in ['lider', 'kidemli']) || isAdmin();
+    }
+
+    function isLider() {
+      return (isActive() && role() == 'lider') || isAdmin();
+    }
+
+    // Kullanıcının KENDİ profilinde değiştirebileceği alanlar
+    function selfEditFields() {
+      return ['language', 'chatSeenAt', 'announcementsSeenAt', 'needsName', 'emailNotify'];
+    }
+
+    // emailNotify: yalnızca tanımlı alt alanlar + 'enabled' boolean olmalı.
+    // Alan HİÇ yoksa (ilk yazma) diff() çağrılmaz — aksi hâlde kural hata verir.
+    function emailNotifyOk() {
+      return !('emailNotify' in request.resource.data.diff(resource.data).affectedKeys())
+        || (request.resource.data.emailNotify is map
+            && request.resource.data.emailNotify.keys().hasOnly(['enabled', 'announcements', 'mentions', 'replies', 'to'])
+            && request.resource.data.emailNotify.enabled is bool);
+    }
+
+    // Rol atama yetkisi (hiyerarşi):
+    //  - Admin: Lider / Kıdemli / Üye atayabilir
+    //  - Lider: yalnızca Kıdemli / Üye atayabilir (Kıdemli kimseye yetki veremez)
+    function canAssignRole() {
+      return (isAdmin() && request.resource.data.role in ['lider', 'kidemli', 'uye'])
+        || (isActive() && role() == 'lider' && request.resource.data.role in ['kidemli', 'uye']);
+    }
+
+    // Hedef kullanıcı üzerinde işlem yapma yetkisi:
+    //  - Lider, başka bir Lider'i değiştiremez/silemez (yalnızca admin yapabilir)
+    function canModifyTarget() {
+      return isAdmin() || resource.data.role in ['kidemli', 'uye'];
+    }
+
+    // Kullanıcı profilleri
+    match /users/{uid} {
+      // Kendi profili, yöneticiler ve aktif üyeler (üyeler sayfası) okuyabilir
+      allow read: if isUserDoc(uid) || isManager() || isActive();
+
+      // Kayıt: herkes kendi 'pending/uye' profilini oluşturur; admin kendi dokümanını serbest oluşturur
+      allow create: if (isUserDoc(uid)
+        && request.resource.data.status == 'pending'
+        && request.resource.data.role == 'uye')
+        || (isUserDoc(uid) && isAdmin());
+
+      // Güncelleme:
+      //  - Yöneticiler onay/red/engel yapar (rolü değiştirmeden, hiyerarşiye uygun hedefte)
+      //  - Rol atama: admin tüm roller, lider yalnız Kıdemli/Üye
+      //  - Kullanıcı kendi profilinde yalnızca dil/okunma zamanını değiştirebilir
+      //  - Ad değişikliği: kullanıcı adını değiştirirse otomatik onaya düşer (pending)
+      allow update: if (isManager()
+          && request.resource.data.role == resource.data.role
+          && canModifyTarget())
+        || (canAssignRole()
+            && request.resource.data.status == resource.data.status
+            && resource.data.role != 'admin'
+            && canModifyTarget())
+        || (isUserDoc(uid)
+            && request.resource.data.diff(resource.data).affectedKeys().hasOnly(selfEditFields())
+            && emailNotifyOk())
+        || (isUserDoc(uid)
+            && resource.data.status == 'pending'
+            && request.resource.data.status == 'pending'
+            && request.resource.data.role == 'uye')
+        || (isUserDoc(uid)
+            && request.resource.data.diff(resource.data).affectedKeys()
+              .hasOnly(['displayName', 'status'])
+            && resource.data.status == 'active'
+            && request.resource.data.status == 'pending');
+
+      // Silme: Lider ve Admin (başka bir Lider'i yalnızca admin silebilir)
+      allow delete: if isLider() && canModifyTarget();
+
+      // Cihaz push token'ları (bildirim altyapısı): kullanıcı kendi cihazını kaydeder
+      match /tokens/{tokenId} {
+        allow read, write: if isUserDoc(uid) || isManager();
+      }
+    }
+
+    // Duyurular: aktif üyeler okur, lider/kıdemli/admin yazar
+    match /announcements/{id} {
+      allow read: if isActive();
+      allow create, update, delete: if isManager();
+    }
+
+    // Etkinlik takvimi (totalcalculator.org verisi) — yalnızca Cloud Functions yazar
+    match /events/{id} {
+      allow read: if isActive();
+      allow write: if false;
+    }
+
+    // Hesaplama formu (Epic stacking) — kullanıcı yalnızca KENDİ verisini tutar
+    match /calc/{uid} {
+      allow read, write: if isUserDoc(uid);
+    }
+
+    // Hızlı erişim linkleri
+    match /links/{id} {
+      allow read: if isActive();
+      allow create, update, delete: if isManager();
+    }
+
+    // Site ayarları (ör. ChestTracker sandık verileri paylaşım linki)
+    match /settings/{id} {
+      allow read: if isActive();
+      allow write: if isManager();
+    }
+
+    // Site markası (klan adı, tema renkleri, logo/arkaplan) — giriş ekranı dahil
+    // herkes okur; yalnızca sabit admin yazar (kritik kimlik ayarı).
+    match /config/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Sistem durum belgeleri (bildirim gönderim durumu vb.) — yalnızca yöneticiler okur
+    match /meta/{id} {
+      allow read: if isManager();
+      allow write: if false; // yalnızca Cloud Functions yazar
+    }
+
+    // E-posta kuyruğu (duyuru/bahsetme/yanıt e-postaları) — yalnızca Cloud Functions yazar
+    match /mail/{id} {
+      allow read, write: if false;
+    }
+
+    // Klan sohbeti: aktif üyeler okur/yazar.
+    // Silme: üye yalnızca KENDİ mesajını ve SON 5 DAKİKA içindeyse;
+    //        lider/kıdemli/admin (moderasyon) her mesajı silebilir.
+    match /messages/{id} {
+      allow read: if isActive();
+      allow create: if isActive()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.text is string
+        && request.resource.data.text.size() > 0
+        && request.resource.data.text.size() <= 1000;
+      // Emoji tepkileri: aktif üye mesajın yalnızca "reactions" alanını güncelleyebilir
+      allow update: if isActive()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+        && request.resource.data.reactions is map;
+      allow delete: if request.resource == null && (
+        isManager()
+        || (resource.data.authorUid == request.auth.uid
+            && resource.data.createdAt > request.time.toMillis() - 60000)
+      );
+    }
+
+    // Kanıt etkinlikleri (SS): aktif üyeler okur, lider/kıdemli/admin yazar
+    match /proofEvents/{id} {
+      allow read: if isActive();
+      allow create, update, delete: if isManager();
+    }
+
+    // Kanıt yüklemeleri: aktif üyeler okur, üye yalnızca KENDİ kanıtını ekler,
+    // yönetici siler; sahibi de kendi kanıtını değiştirebilir/silebilir
+    match /proofUploads/{id} {
+      allow read: if isActive();
+      allow create: if isActive()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.eventId is string;
+      allow update, delete: if isManager()
+        || (isActive() && resource.data.uid == request.auth.uid);
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "tbpar-clan-site",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "eps:gen": "node eps_gen_units.mjs",
+    "eps:check": "node eps_gen_units.mjs && node eps_gen_calib.mjs && node eps_local_validate.mjs",
+    "eps:flow": "node eps_flow_test.mjs",
+    "eps:calib": "node eps_gen_calib.mjs",
+    "eps:i18n": "node i18n_eps_tabs.mjs"
+  },
+  "dependencies": {
+    "firebase": "^11.0.0",
+    "i18next": "^24.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-i18next": "^15.0.0",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.0"
+  }
+}
